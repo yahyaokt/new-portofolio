@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Yahya Oktaviyanto — Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F3F3EE',
+          paperalt: '#EAEAE2',
+          ink: '#14171C',
+          inksoft: '#565C64',
+          inkfaint: '#8B8F94',
+          indigo: '#2C3E75',
+          indigosoft: '#445A9C',
+          amber: '#B9770E',
+          line: '#D6D5CB',
+          linesoft: '#E3E2D9',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'serif'],
+          sans: ['IBM Plex Sans', '-apple-system', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+        maxWidth: { site: '1120px' },
+      }
+    }
+  }
+</script>
+<style>
+  body{ position:relative; }
+  body::before{
+    content:'';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(20,23,28,0.09) 1px, transparent 1px);
+    background-size: 26px 26px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  ::selection{ background: #2C3E75; color: #F3F3EE; }
+
+  .nav-link{ position: relative; padding-bottom: 3px; }
+  .nav-link::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background: #2C3E75;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  .plot-line{
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    animation: draw 1.6s 0.3s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  .plot-dot{
+    opacity: 0;
+    animation: fadein 0.5s ease forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  @keyframes fadein{ to{ opacity: 1; } }
+
+  .drop-cap:first-letter{
+    font-family: 'Fraunces', serif;
+    font-size: 3.4rem;
+    font-weight: 600;
+    float: left;
+    line-height: 0.85;
+    margin: 4px 8px 0 0;
+    color: #2C3E75;
+  }
+
+  .project-link .arrow{ transition: transform 0.2s ease; }
+  .project-link:hover .arrow{ transform: translateX(4px); }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible{ opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .plot-line{ animation: none; stroke-dashoffset: 0; }
+    .plot-dot{ animation: none; opacity: 1; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="bg-paper text-ink font-sans leading-relaxed">
+
+<header class="sticky top-0 z-[100] bg-paper/90 backdrop-blur-sm border-b border-line">
+  <nav class="max-w-site mx-auto px-10 py-[18px] flex justify-between items-center">
+    <div class="font-mono font-medium text-[0.95rem] tracking-wide">M.Y.O<span class="text-amber">.</span></div>
+    <ul class="flex gap-7 list-none items-center">
+      <li><a href="#about" class="nav-link no-underline text-[0.92rem] text-inksoft hover:text-ink transition-colors">About</a></li>
+      <li><a href="#skills" class="nav-link no-underline text-[0.92rem] text-inksoft hover:text-ink transition-colors">Skills</a></li>
+      <li><a href="#experience" class="nav-link no-underline text-[0.92rem] text-inksoft hover:text-ink transition-colors">Pengalaman</a></li>
+      <li><a href="#projects" class="nav-link no-underline text-[0.92rem] text-inksoft hover:text-ink transition-colors">Projects</a></li>
+      <li><a href="#contact" class="nav-link no-underline text-[0.92rem] text-inksoft hover:text-ink transition-colors">Contact</a></li>
+      <li><a href="https://drive.google.com/file/d/1YrMaGd-bEOSEBJ35ZJfzB1UymomLE8p4/view?usp=sharing" class="text-indigo font-mono text-[0.82rem] no-underline" target="_blank" rel="noopener noreferrer">CV ↗</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="py-[100px] pb-[90px] border-b border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10 flex flex-col items-center text-center">
+    <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">Data Science — Machine Learning</span>
+    <h1 class="font-serif font-semibold text-[2.4rem] md:text-[3.2rem] leading-[1.08] tracking-tight my-3 mb-[22px]">Muhammad Yahya<br>Oktaviyanto</h1>
+    <p class="text-[1.08rem] text-inksoft max-w-[46ch] mb-[30px]">Saya membangun model machine learning dan alur analisis data — dari deteksi dini kondisi medis lewat citra, sampai segmentasi pelanggan — supaya keputusan yang diambil bersandar pada bukti, bukan tebakan.</p>
+    <div class="flex items-center justify-center gap-[26px] flex-wrap mb-[64px]">
+      <a href="#projects" class="inline-flex items-center gap-2 bg-ink text-paper no-underline px-6 py-[13px] rounded-[3px] text-[0.92rem] font-medium hover:bg-indigo hover:-translate-y-0.5 transition-all">Lihat proyek →</a>
+      <a href="#contact" class="no-underline text-[0.92rem] text-inksoft border-b border-line pb-[2px] hover:text-ink hover:border-ink transition-colors">Hubungi saya</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="bg-paperalt border-b border-line py-[90px] relative z-[1]">
+  <div class="max-w-site mx-auto px-10 grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-[70px]">
+    <div class="reveal">
+      <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">About</span>
+      <h2 class="font-serif font-semibold text-[2.1rem] my-[10px] mb-[26px]">Latar belakang</h2>
+      <p class="drop-cap text-inksoft mb-[18px] text-[1.02rem]">Sebagai fresh graduate sains data, saya lebih tertarik pada apa yang bisa dibuktikan lewat data daripada sekadar mengikuti tren teknologi. Latar belakang akademis saya membentuk cara kerja yang runtut: rumuskan pertanyaan, uji dengan data, lalu sampaikan temuan dengan jelas.</p>
+      <p class="text-inksoft mb-[18px] text-[1.02rem]">Sejauh ini saya sudah mengerjakan model deep learning untuk deteksi dini penyakit lewat citra, sistem segmentasi pelanggan berbasis RFM, dan beberapa aplikasi web yang menjembatani model machine learning dengan penggunanya sehari-hari.</p>
+      <div class="mt-[26px] px-[22px] py-[18px] border-l-2 border-amber bg-amber/[0.06] font-serif italic text-[1.05rem] text-ink">"Jujur dan sungguh-sungguh" — dua hal yang saya pegang di setiap baris kode dan setiap kesimpulan yang saya tulis.</div>
+    </div>
+
+    <div class="text-left md:text-right reveal">
+      <div class="w-full max-w-[280px] aspect-[4/5] md:ml-auto border border-line p-[10px] bg-paper">
+        <div class="w-full h-full overflow-hidden bg-gradient-to-br from-indigo to-ink flex items-center justify-center relative">
+          <img src="images/DSC00567.JPG" alt="Foto profil Muhammad Yahya Oktaviyanto"
+            class="w-full h-full object-cover block"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="font-serif text-[2.4rem] text-paper tracking-wide hidden">MYO</span>
+        </div>
+      </div>
+      <div class="font-mono text-[0.7rem] text-inkfaint mt-[10px] tracking-wide">Profil</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="py-[90px] border-b border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10">
+    <div class="mb-[54px] text-center reveal">
+      <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft block mb-[10px]">Skills</span>
+      <h2 class="font-serif font-semibold text-[2.1rem]">Yang Saya Kuasai</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal border border-line rounded-[3px] bg-paperalt/50 p-7">
+        <h3 class="font-serif font-semibold text-[1.25rem] text-indigo mb-5">Data Science &amp; ML</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Python</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Computer Vision</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Natural Language Processing</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal border border-line rounded-[3px] bg-paperalt/50 p-7">
+        <h3 class="font-serif font-semibold text-[1.25rem] text-indigo mb-5">Analitik &amp; BI</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">SQL</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Excel</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Power BI</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal border border-line rounded-[3px] bg-paperalt/50 p-7">
+        <h3 class="font-serif font-semibold text-[1.25rem] text-indigo mb-5">Pengembangan Web</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">React</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Laravel</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-indigo border border-indigo/30 bg-indigo/10 rounded-full px-3 py-1">Mahir</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink text-[0.98rem]">Fast API</span>
+            <span class="font-mono text-[0.7rem] tracking-wide uppercase text-amber border border-amber/30 bg-amber/10 rounded-full px-3 py-1">Menengah</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="bg-paperalt border-b border-line py-[90px] relative z-[1]">
+  <div class="max-w-site mx-auto px-10">
+    <div class="mb-[54px] reveal">
+      <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft block mb-[10px]">Career</span>
+      <h2 class="font-serif font-semibold text-[2.1rem]">Pengalaman Kerja</h2>
+    </div>
+
+    <div class="reveal border-t border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">Juli 2025 — Agustus 2025</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">INTERNSHIP</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.4rem] mb-[6px]">Data Analyst</h3>
+        <p class="font-mono text-[0.8rem] text-indigosoft mb-3">PT. BFI Finance Indonesia Tbk.</p>
+        <p class="text-inksoft max-w-[62ch]">Merancang alur data ETL terotomasi dan mengembangkan dua sistem pelaporan Business Intelligence utama: Quality Assurance (QA) Dashboard untuk memantau kepatuhan/kualitas audit lapangan agen secara real-time, serta Summary Achievement Dashboard untuk mengonsolidasi dan menganalisis metrik risiko kredit portofolio aset bulanan terhadap target nasional.</p>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]"> Agustus 2025 — November 2025</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">PROJECT</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.4rem] mb-[6px]">Asisten Praktikum</h3>
+        <p class="font-mono text-[0.8rem] text-indigosoft mb-3">Universitas Airlangga</p>
+        <p class="text-inksoft max-w-[62ch]">Membimbing mahasiswa dalam sesi laboratorium mata kuliah Data Mining untuk pengolahan data tidak terstruktur (unstructured data). Mengajarkan alur end-to-end data mining meliputi data preprocessing, feature extraction, feature importance, hingga pemodelan clustering dan classification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="py-[90px] relative z-[1]">
+  <div class="max-w-site mx-auto px-10">
+    <div class="mb-[54px] reveal">
+      <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft block mb-[10px]">Selected Works</span>
+      <h2 class="font-serif font-semibold text-[2.1rem]">Proyek</h2>
+    </div>
+
+    <div class="reveal border-t border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">BUSINESS INTELLIGENCE · CREDIT RISK · OPERATIONAL REPORTING</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Power BI</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">QA & Summary Achievement Dashboard</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Pengembangan sistem pelaporan interaktif dan dashboard eksekutif berbasis Power BI dan MS SQL Server untuk memantau kepatuhan operasional audit serta kinerja portofolio kredit nasional secara real-time.</p>
+        <a href="project-intern.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">COMPUTER VISION · HEALTHCARE AI · MOBILE APP</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Machine & Deep Learning</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">Nailysist</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Sistem deteksi dini gangguan sistemik lewat citra kuku menggunakan deep learning, dikemas dalam aplikasi interaktif agar diagnosis non-invasif dapat dijangkau dengan mudah, bahkan di daerah dengan akses medis terbatas.</p>
+        <a href="project-nailysist.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">CUSTOMER ANALYTICS · BUSINESS INTELLIGENCE · INSURANCE TECH</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Data Analyst</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">SMART-RFM</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Sistem segmentasi pelanggan interaktif berbasis analisis RFM dan Machine Learning untuk mendukung strategi pemasaran, retensi, dan manajemen risiko di industri asuransi.</p>
+        <a href="project-smart-rfm.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">MEDICAL IMAGE ANALYSIS · COMPUTER VISION · HEALTHCARE AI · PWA</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">PKM</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">RETC AI</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Sistem deteksi dini Diabetic Retinopathy berbasis citra retina fundus menggunakan kombinasi arsitektur deep learning dan machine learning, dikemas dalam Progressive Web App (PWA) yang responsif dan terintegrasi.</p>
+        <a href="project-retc-ai.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">FINANCIAL TIME-SERIES · DEEP LEARNING · NLP</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Skripsi</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">Prediksi Harga IHSG</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Membangun model multi-modal Informer berbasis integrasi indikator teknikal, variabel makroekonomi, dan analisis sentimen berita/Twitter untuk memprediksi harga penutupan harian Indeks Harga Saham Gabungan (IHSG).</p>
+        <a href="project-thesis.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">MACHINE TRANSLATION · AUDIO ANALYTICS · ACCESSIBILITY TECH</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Natural Language Processing</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">Signify</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Membangun sistem penerjemah ucapan dan teks Bahasa Indonesia secara end-to-end menjadi visualisasi video Bahasa Isyarat Indonesia (BISINDO) untuk meningkatkan inklusivitas komunikasi masyarakat Tuli.</p>
+        <a href="project-signify.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">NATURAL LANGUAGE PROCESSING · INFORMATION RETRIEVAL · LEGAL TECH</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Data Mining</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">Efisiensi Pencarian KUHP</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Membangun sistem Information Retrieval (IR) berbasis pemrosesan bahasa alami untuk mempermudah dan mempercepat pencarian pasal-pasal relevan pada Kitab Undang-Undang Hukum Pidana (KUHP) berdasarkan query kasus hukum dalam bahasa sehari-hari.</p>
+        <a href="project-kuhp.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">ENTERPRISE SOFTWARE · SUPPLY CHAIN & LOGISTICS · WEB APPLICATION</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Supply Chain & Logistics</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">Ladju Distributor Module</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Pengembangan modul distributor berbasis web untuk sistem aplikasi korporasi terintegrasi, memfasilitasi pengelolaan operasional, kalkulasi logistik otomatis, serta komunikasi data antar-modul melalui REST API.</p>
+        <a href="project-ladju.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="reveal border-t border-b border-line py-[34px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8">
+      <div class="pt-1">
+        <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-[6px]">MACHINE LEARNING · SPORTS ANALYTICS · PREDICTIVE MODELING</span>
+        <span class="font-mono text-[0.78rem] text-inkfaint">Data Mining</span>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-[1.5rem] mb-[10px]">Market Value Premier League</h3>
+        <p class="text-inksoft max-w-[62ch] mb-4">Membangun dan membandingkan model klasifikasi Decision Tree dan Random Forest untuk memprediksi kelayakan harga pasar (OverPrice, FairPrice, UnderPrice) pemain English Premier League berbasis data statistik performa dan integrasi machine learning.</p>
+        <a href="project-bola.html" class="project-link inline-flex items-center gap-[6px] no-underline text-[0.92rem] text-indigo font-medium">Lihat proyek <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="mt-11 flex items-center gap-4 reveal">
+      <div class="flex-1 h-px bg-line"></div>
+      <a href="https://drive.google.com/file/d/1YrMaGd-bEOSEBJ35ZJfzB1UymomLE8p4/view?usp=sharing" class="no-underline text-[0.92rem] text-inksoft border-b border-line pb-[2px] hover:text-ink hover:border-ink transition-colors whitespace-nowrap" target="_blank" rel="noopener noreferrer">Unduh CV lengkap ↗</a>
+      <div class="flex-1 h-px bg-line"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-paperalt py-[90px] relative z-[1]">
+  <div class="max-w-site mx-auto px-10 text-center max-w-[760px] reveal">
+    <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">Get in touch</span>
+    <h2 class="font-serif font-semibold text-[2.1rem] my-[10px] mb-[14px]">Kontak</h2>
+    <p class="text-inksoft mb-7">Tertarik untuk berkolaborasi? Mari terhubung melalui kanal berikut.</p>
+    <div class="flex justify-center flex-wrap gap-x-6 gap-y-[14px]">
+      <a href="mailto:yahyaahnaf123@gmail.com" class="text-indigo no-underline font-mono text-[0.85rem] pb-[3px] border-b border-line hover:text-ink hover:border-ink transition-colors">Email ↗</a>
+      <a href="https://www.linkedin.com/in/muhammadyahyaokt/" target="_blank" rel="noopener noreferrer" class="text-indigo no-underline font-mono text-[0.85rem] pb-[3px] border-b border-line hover:text-ink hover:border-ink transition-colors">LinkedIn ↗</a>
+      <a href="https://github.com/yahyaokt" target="_blank" rel="noopener noreferrer" class="text-indigo no-underline font-mono text-[0.85rem] pb-[3px] border-b border-line hover:text-ink hover:border-ink transition-colors">GitHub ↗</a>
+      <a href="https://www.instagram.com/yahyaokt_/" target="_blank" rel="noopener noreferrer" class="text-indigo no-underline font-mono text-[0.85rem] pb-[3px] border-b border-line hover:text-ink hover:border-ink transition-colors">Instagram ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="py-10 border-t border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10 flex justify-between items-center flex-wrap gap-3">
+    <p class="font-mono text-[0.75rem] text-inkfaint">© 2026 Muhammad Yahya Oktaviyanto</p>
+    <p class="font-mono text-[0.75rem] text-inkfaint">Dibuat dengan Tailwind CSS</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

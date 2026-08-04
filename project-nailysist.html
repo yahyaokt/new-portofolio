@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nailysist — Muhammad Yahya Oktaviyanto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F3F3EE', paperalt: '#EAEAE2', ink: '#14171C', inksoft: '#565C64',
+          inkfaint: '#8B8F94', indigo: '#2C3E75', indigosoft: '#445A9C', amber: '#B9770E',
+          line: '#D6D5CB', linesoft: '#E3E2D9',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'serif'], sans: ['IBM Plex Sans', '-apple-system', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'],
+        },
+        maxWidth: { site: '1120px' },
+      }
+    }
+  }
+</script>
+<style>
+  body::before{
+    content:''; position: fixed; inset: 0;
+    background-image: radial-gradient(circle, rgba(20,23,28,0.09) 1px, transparent 1px);
+    background-size: 26px 26px; pointer-events: none; z-index: 0;
+  }
+  ::selection{ background: #2C3E75; color: #F3F3EE; }
+  .back-link .arrow{ transition: transform 0.2s ease; }
+  .back-link:hover .arrow{ transform: translateX(-4px); }
+  .ext-link .arrow{ transition: transform 0.2s ease; }
+  .ext-link:hover .arrow{ transform: translateX(4px); }
+</style>
+</head>
+<body class="bg-paper text-ink font-sans leading-relaxed">
+
+<header class="sticky top-0 z-[100] bg-paper/90 backdrop-blur-sm border-b border-line">
+  <nav class="max-w-site mx-auto px-10 py-[18px] flex justify-between items-center">
+    <a href="index.html" class="font-mono font-medium text-[0.95rem] tracking-wide no-underline text-ink">M.Y.O<span class="text-amber">.</span></a>
+    <a href="index.html#projects" class="back-link inline-flex items-center gap-2 no-underline text-[0.88rem] text-inksoft hover:text-ink transition-colors">
+      <span class="arrow">←</span> Kembali ke proyek
+    </a>
+  </nav>
+</header>
+
+<section class="py-[80px] border-b border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10">
+    <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-3">Computer Vision · Healtycare AI · Mobile App</span>
+    <h1 class="font-serif font-semibold text-[2.6rem] md:text-[3.4rem] leading-[1.08] tracking-tight mb-6">NAILYSIST: Deteksi Penyakit Melalui Gambar Kuku</h1>
+    <p class="text-[1.1rem] text-inksoft max-w-[62ch]">Sistem deteksi dini gangguan sistemik lewat citra kuku menggunakan deep learning, dikemas dalam aplikasi interaktif agar diagnosis non-invasif dapat dijangkau dengan mudah, bahkan di daerah dengan akses medis terbatas.</p>
+  </div>
+</section>
+
+<section class="py-[70px] relative z-[1]">
+  <div class="max-w-site mx-auto px-10 grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-[70px]">
+    <div>
+      <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">Overview</span>
+      <h2 class="font-serif font-semibold text-[2rem] my-[10px] mb-[22px]">Tentang proyek</h2>
+      <p class="text-inksoft mb-[18px] text-[1.02rem]">Perubahan kondisi fisik pada kuku seperti warna, tekstur, dan bentuk kerap menjadi indikator awal dari gangguan kesehatan sistemik dalam tubuh, mulai dari kelainan organ dalam, kondisi medis kronis, hingga kekurangan nutrisi. Nailysist dibangun untuk membaca sinyal-sinyal visual ini melalui analisis citra digital. Dengan pendekatan ini, skrining awal dapat dilakukan secara non-invasif tanpa prosedur medis yang rumit.</p>
+      <p class="text-inksoft mb-[18px] text-[1.02rem]">Model deep learning dilatih menggunakan kombinasi arsitektur ekstraksi fitur mutakhir dan algoritma klasifikasi untuk mengenali pola spesifik dari berbagai kondisi kuku. Hasil deteksi kemudian disajikan melalui aplikasi interaktif dengan alur kerja yang sangat practical: Ambil Foto -> Proses AI -> Hasil & Prediksi Diagnosis. Sistem ini dirancang agar tetap responsif dan dapat diakses dengan mudah, termasuk di area dengan keterbatasan fasilitas medis.</p>
+
+      <div class="mt-10">
+        <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">Approach</span>
+        <ul class="mt-4 space-y-3">
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Pra-pemrosesan & Augmentasi Citra: Menggunakan teknik CLAHE (Contrast Limited Adaptive Histogram Equalization) untuk optimalisasi kontras serta augmentasi rotasi dan penyesuaian ukuran (resize ke 256 x 256) guna mengatasi variasi pencahayaan dan sudut pengambilan gambar. </li>
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Ekstraksi Fitur Hybrid & Klasifikasi: Memanfaatkan kombinasi feature extractor pre-trained mutakhir (DenseNet121) yang dipadukan dengan algoritma Machine/Deep Learning teratas (seperti XGBoost, Random Forest, dan CNN) untuk mengklasifikasikan kuku ke dalam 4 kategori kondisi medis.</li>
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Integrasi & Deployment: Mengintegrasikan model terbaik ke dalam aplikasi interaktif berbasis web/mobile agar hasil analisis dapat diakses secara langsung dan real-time dari perangkat pengguna.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="border border-line bg-paperalt p-6">
+        <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft block mb-4">Detail</span>
+        <dl class="space-y-4">
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Kategori</dt>
+            <dd class="text-ink mt-1">Computer Vision · Healthcare AI · Mobile/Web App</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">PERAN</dt>
+            <dd class="text-ink mt-1">Machine Learning Engineer / Data Scientist</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Fokus</dt>
+            <dd class="text-ink mt-1">Deteksi dini gangguan sistemik via citra kuku</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Tools</dt>
+            <dd class="text-ink mt-1">Python, Mobile, Computer Vision, & ML</dd>
+          </div>
+        </dl>
+        <a href="https://github.com/yahyaokt/nailysist" target="_blank" rel="noopener noreferrer" class="ext-link inline-flex items-center gap-[8px] no-underline text-[0.9rem] text-ink font-medium mt-6 border border-line rounded-[3px] px-4 py-[10px] bg-paper hover:border-indigo hover:text-indigo transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          Lihat repositori GitHub <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-10 border-t border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10 flex justify-between items-center flex-wrap gap-3">
+    <p class="font-mono text-[0.75rem] text-inkfaint">© 2026 Muhammad Yahya Oktaviyanto</p>
+    <a href="index.html" class="font-mono text-[0.75rem] text-inkfaint hover:text-ink transition-colors no-underline">Kembali ke beranda ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

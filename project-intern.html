@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intern — Muhammad Yahya Oktaviyanto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F3F3EE', paperalt: '#EAEAE2', ink: '#14171C', inksoft: '#565C64',
+          inkfaint: '#8B8F94', indigo: '#2C3E75', indigosoft: '#445A9C', amber: '#B9770E',
+          line: '#D6D5CB', linesoft: '#E3E2D9',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'serif'], sans: ['IBM Plex Sans', '-apple-system', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'],
+        },
+        maxWidth: { site: '1120px' },
+      }
+    }
+  }
+</script>
+<style>
+  body::before{
+    content:''; position: fixed; inset: 0;
+    background-image: radial-gradient(circle, rgba(20,23,28,0.09) 1px, transparent 1px);
+    background-size: 26px 26px; pointer-events: none; z-index: 0;
+  }
+  ::selection{ background: #2C3E75; color: #F3F3EE; }
+  .back-link .arrow{ transition: transform 0.2s ease; }
+  .back-link:hover .arrow{ transform: translateX(-4px); }
+  .ext-link .arrow{ transition: transform 0.2s ease; }
+  .ext-link:hover .arrow{ transform: translateX(4px); }
+</style>
+</head>
+<body class="bg-paper text-ink font-sans leading-relaxed">
+
+<header class="sticky top-0 z-[100] bg-paper/90 backdrop-blur-sm border-b border-line">
+  <nav class="max-w-site mx-auto px-10 py-[18px] flex justify-between items-center">
+    <a href="index.html" class="font-mono font-medium text-[0.95rem] tracking-wide no-underline text-ink">M.Y.O<span class="text-amber">.</span></a>
+    <a href="index.html#projects" class="back-link inline-flex items-center gap-2 no-underline text-[0.88rem] text-inksoft hover:text-ink transition-colors">
+      <span class="arrow">←</span> Kembali ke proyek
+    </a>
+  </nav>
+</header>
+
+<section class="py-[80px] border-b border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10">
+    <span class="font-mono text-[0.72rem] tracking-wide uppercase text-amber block mb-3">BUSINESS INTELLIGENCE · CREDIT RISK · OPERATIONAL REPORTING</span>
+    <h1 class="font-serif font-semibold text-[2.6rem] md:text-[3.4rem] leading-[1.08] tracking-tight mb-6">QA & Summary Achievement Dashboard</h1>
+    <p class="text-[1.1rem] text-inksoft max-w-[62ch]">Pengembangan sistem pelaporan interaktif dan dashboard eksekutif berbasis Power BI dan MS SQL Server untuk memantau kepatuhan operasional audit serta kinerja portofolio kredit nasional secara real-time.</p>
+  </div>
+</section>
+
+<section class="py-[70px] relative z-[1]">
+  <div class="max-w-site mx-auto px-10 grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-[70px]">
+    <div>
+      <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">Overview</span>
+      <h2 class="font-serif font-semibold text-[2rem] my-[10px] mb-[22px]">Tentang proyek</h2>
+      <p class="text-inksoft mb-[18px] text-[1.02rem]">Efisiensi operasional dan pengawasan risiko kredit yang ketat merupakan pilar utama dalam pengelolaan portofolio aset keuangan. Proyek ini mencakup dua sistem pemonitoran utama yang dikembangkan untuk mendukung manajemen internal dan eksekutif.</p>
+      <p class="text-inksoft mb-[18px] text-[1.02rem]">Quality Assurance (QA) Dashboard: Memantau kualitas dan kepatuhan proses inspeksi/audit lapangan oleh tim operasional secara real-time, mengolah data log kunjungan, akurasi input, serta pemulihan aset dari database internal.</p>
+      <p class="text-inksoft mb-[18px] text-[1.02rem]">Summary Achievement Dashboard: Dashboard eksekutif bulanan (This Month vs Last Month) untuk memantau ringkasan kinerja portofolio aset nasional di berbagai produk utama seperti Motor, Mobil, Leasing, Properti, dan Konsolidasi Nasional.</p>
+
+      <div class="mt-10">
+        <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft">Approach</span>
+        <ul class="mt-4 space-y-3">
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Otomatisasi Pipeline ETL: Menggantikan alur pelaporan manual berbasis spreadsheet dengan pipeline ETL (Extract, Transform, Load) terautomasi menggunakan KNIME Analytics Platform yang terhubung langsung dengan MS SQL Server dan Power BI Service.</li>
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Kalkulasi DAX Lanjutan: Merancang ukuran statistik dan kalkulasi indikator keuangan khusus menggunakan bahasa DAX pada Power BI untuk memastikan konsolidasi data yang presisi hingga skala nasional.</li>
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Manajemen Indikator Risiko Kredit: Mengkonsolidasikan empat metrik portofolio utama mencakup rasio keterlambatan, pergerakan ke hapus buku, realisasi pemulihan piutang, dan rasio kerugian akibat penyitaan aset.</li>
+          <li class="flex gap-3 text-inksoft text-[1.02rem]"><span class="text-amber font-mono">·</span> Desain UI/UX Dashboard: Menyediakan tampilan interaktif berfitur Summary dan Detail untuk memetakan klasifikasi keterlambatan serta tingkat kepatuhan agen dalam kategori Good, Bad, dan Low QA.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="border border-line bg-paperalt p-6">
+        <span class="font-mono text-[0.72rem] tracking-[0.14em] uppercase text-indigosoft block mb-4">Detail</span>
+        <dl class="space-y-4">
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Kategori</dt>
+            <dd class="text-ink mt-1">Business Intelligence · Asset Management · Credit Risk</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Peran</dt>
+            <dd class="text-ink mt-1">Data Analyst Intern</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Fokus</dt>
+            <dd class="text-ink mt-1">Otomatisasi pelaporan operasional QA dan pemantauan kinerja portofolio kredit nasional</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] text-inkfaint uppercase tracking-wide">Tools</dt>
+            <dd class="text-ink mt-1">KNIME Analytics Platform, Microsoft SQL Server, Microsoft Power BI</dd>
+          </div>
+        </dl>
+        <a href="https://drive.google.com/file/d/1kYNx0SWmMQmL1wY7GLX_7WLULtmx1zmh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="ext-link inline-flex items-center gap-[8px] no-underline text-[0.9rem] text-ink font-medium mt-6 border border-line rounded-[3px] px-4 py-[10px] bg-paper hover:border-indigo hover:text-indigo transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          Lihat dokumen proyek <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-10 border-t border-line relative z-[1]">
+  <div class="max-w-site mx-auto px-10 flex justify-between items-center flex-wrap gap-3">
+    <p class="font-mono text-[0.75rem] text-inkfaint">© 2026 Muhammad Yahya Oktaviyanto</p>
+    <a href="index.html" class="font-mono text-[0.75rem] text-inkfaint hover:text-ink transition-colors no-underline">Kembali ke beranda ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
